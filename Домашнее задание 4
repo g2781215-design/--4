@@ -1,0 +1,297 @@
+using System;
+
+#region Interfaces
+
+public interface IVehicle
+{
+    void Drive();
+    void Refuel();
+}
+
+#endregion
+
+#region Vehicles
+
+public class Car : IVehicle
+{
+    public string Brand { get; }
+    public string Model { get; }
+    public string FuelType { get; }
+
+    public Car(string brand, string model, string fuelType)
+    {
+        Brand = brand;
+        Model = model;
+        FuelType = fuelType;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine($"🚗 {Brand} {Model} едет.");
+    }
+
+    public void Refuel()
+    {
+        Console.WriteLine($"🚗 Заправка топливом: {FuelType}");
+    }
+}
+
+public class Motorcycle : IVehicle
+{
+    public string Type { get; }
+    public int EngineVolume { get; }
+
+    public Motorcycle(string type, int engineVolume)
+    {
+        Type = type;
+        EngineVolume = engineVolume;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine($"🏍 Мотоцикл ({Type}, {EngineVolume}cc) едет.");
+    }
+
+    public void Refuel()
+    {
+        Console.WriteLine("🏍 Заправка бензином.");
+    }
+}
+
+public class Truck : IVehicle
+{
+    public double LoadCapacity { get; }
+    public int Axles { get; }
+
+    public Truck(double loadCapacity, int axles)
+    {
+        LoadCapacity = loadCapacity;
+        Axles = axles;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine($"🚚 Грузовик {LoadCapacity} тонн, {Axles} осей едет.");
+    }
+
+    public void Refuel()
+    {
+        Console.WriteLine("🚚 Заправка дизелем.");
+    }
+}
+
+public class Bus : IVehicle
+{
+    public int PassengerCapacity { get; }
+    public bool IsCityBus { get; }
+
+    public Bus(int passengerCapacity, bool isCityBus)
+    {
+        PassengerCapacity = passengerCapacity;
+        IsCityBus = isCityBus;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine($"🚌 Автобус на {PassengerCapacity} пассажиров едет.");
+    }
+
+    public void Refuel()
+    {
+        Console.WriteLine("🚌 Заправка газом или дизелем.");
+    }
+}
+
+public class ElectricScooter : IVehicle
+{
+    public int BatteryCapacity { get; }
+    public int MaxSpeed { get; }
+
+    public ElectricScooter(int batteryCapacity, int maxSpeed)
+    {
+        BatteryCapacity = batteryCapacity;
+        MaxSpeed = maxSpeed;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine($"🛴 Электросамокат (скорость до {MaxSpeed} км/ч) едет.");
+    }
+
+    public void Refuel()
+    {
+        Console.WriteLine("🛴 Зарядка аккумулятора.");
+    }
+}
+
+#endregion
+
+#region Factory Method
+
+public abstract class VehicleFactory
+{
+    public abstract IVehicle CreateVehicle();
+}
+
+public class CarFactory : VehicleFactory
+{
+    private string _brand;
+    private string _model;
+    private string _fuel;
+
+    public CarFactory(string brand, string model, string fuel)
+    {
+        _brand = brand;
+        _model = model;
+        _fuel = fuel;
+    }
+
+    public override IVehicle CreateVehicle()
+    {
+        return new Car(_brand, _model, _fuel);
+    }
+}
+
+public class MotorcycleFactory : VehicleFactory
+{
+    private string _type;
+    private int _volume;
+
+    public MotorcycleFactory(string type, int volume)
+    {
+        _type = type;
+        _volume = volume;
+    }
+
+    public override IVehicle CreateVehicle()
+    {
+        return new Motorcycle(_type, _volume);
+    }
+}
+
+public class TruckFactory : VehicleFactory
+{
+    private double _capacity;
+    private int _axles;
+
+    public TruckFactory(double capacity, int axles)
+    {
+        _capacity = capacity;
+        _axles = axles;
+    }
+
+    public override IVehicle CreateVehicle()
+    {
+        return new Truck(_capacity, _axles);
+    }
+}
+
+public class BusFactory : VehicleFactory
+{
+    private int _passengers;
+    private bool _isCity;
+
+    public BusFactory(int passengers, bool isCity)
+    {
+        _passengers = passengers;
+        _isCity = isCity;
+    }
+
+    public override IVehicle CreateVehicle()
+    {
+        return new Bus(_passengers, _isCity);
+    }
+}
+
+public class ElectricScooterFactory : VehicleFactory
+{
+    private int _battery;
+    private int _speed;
+
+    public ElectricScooterFactory(int battery, int speed)
+    {
+        _battery = battery;
+        _speed = speed;
+    }
+
+    public override IVehicle CreateVehicle()
+    {
+        return new ElectricScooter(_battery, _speed);
+    }
+}
+
+#endregion
+
+#region Program
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Выберите тип транспорта:");
+        Console.WriteLine("1 - Автомобиль");
+        Console.WriteLine("2 - Мотоцикл");
+        Console.WriteLine("3 - Грузовик");
+        Console.WriteLine("4 - Автобус");
+        Console.WriteLine("5 - Электросамокат");
+
+        int choice = int.Parse(Console.ReadLine());
+        VehicleFactory factory = null;
+
+        switch (choice)
+        {
+            case 1:
+                Console.Write("Марка: ");
+                string brand = Console.ReadLine();
+                Console.Write("Модель: ");
+                string model = Console.ReadLine();
+                Console.Write("Тип топлива: ");
+                string fuel = Console.ReadLine();
+                factory = new CarFactory(brand, model, fuel);
+                break;
+
+            case 2:
+                Console.Write("Тип мотоцикла: ");
+                string type = Console.ReadLine();
+                Console.Write("Объем двигателя: ");
+                int volume = int.Parse(Console.ReadLine());
+                factory = new MotorcycleFactory(type, volume);
+                break;
+
+            case 3:
+                Console.Write("Грузоподъемность (тонн): ");
+                double capacity = double.Parse(Console.ReadLine());
+                Console.Write("Количество осей: ");
+                int axles = int.Parse(Console.ReadLine());
+                factory = new TruckFactory(capacity, axles);
+                break;
+
+            case 4:
+                Console.Write("Количество пассажиров: ");
+                int passengers = int.Parse(Console.ReadLine());
+                Console.Write("Городской автобус? (true/false): ");
+                bool isCity = bool.Parse(Console.ReadLine());
+                factory = new BusFactory(passengers, isCity);
+                break;
+
+            case 5:
+                Console.Write("Емкость батареи (Wh): ");
+                int battery = int.Parse(Console.ReadLine());
+                Console.Write("Максимальная скорость (км/ч): ");
+                int speed = int.Parse(Console.ReadLine());
+                factory = new ElectricScooterFactory(battery, speed);
+                break;
+
+            default:
+                Console.WriteLine("Неверный выбор.");
+                return;
+        }
+
+        IVehicle vehicle = factory.CreateVehicle();
+        Console.WriteLine("\nСоздан транспорт:");
+        vehicle.Drive();
+        vehicle.Refuel();
+    }
+}
+
+#endregion
