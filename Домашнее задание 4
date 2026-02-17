@@ -27,12 +27,12 @@ public class Car : IVehicle
 
     public void Drive()
     {
-        Console.WriteLine($"🚗 {Brand} {Model} едет.");
+        Console.WriteLine($" {Brand} {Model} едет.");
     }
 
     public void Refuel()
     {
-        Console.WriteLine($"🚗 Заправка топливом: {FuelType}");
+        Console.WriteLine($" Заправка топливом: {FuelType}");
     }
 }
 
@@ -71,12 +71,12 @@ public class Truck : IVehicle
 
     public void Drive()
     {
-        Console.WriteLine($"🚚 Грузовик {LoadCapacity} тонн, {Axles} осей едет.");
+        Console.WriteLine($" Грузовик {LoadCapacity} тонн, {Axles} осей едет.");
     }
 
     public void Refuel()
     {
-        Console.WriteLine("🚚 Заправка дизелем.");
+        Console.WriteLine(" Заправка дизелем.");
     }
 }
 
@@ -93,12 +93,12 @@ public class Bus : IVehicle
 
     public void Drive()
     {
-        Console.WriteLine($"🚌 Автобус на {PassengerCapacity} пассажиров едет.");
+        Console.WriteLine($" Автобус на {PassengerCapacity} пассажиров едет.");
     }
 
     public void Refuel()
     {
-        Console.WriteLine("🚌 Заправка газом или дизелем.");
+        Console.WriteLine(" Заправка газом или дизелем.");
     }
 }
 
